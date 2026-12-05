@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Growing with Jesus – Kids' Daily Timetable</title>
+<meta name="description" content="A fun Christian daily timetable for kids with weekly memory verses, 3D games, sing-alongs and star rewards.">
+<meta name="theme-color" content="#7b5cd6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grow with Jesus">
+<style>
+  @font-face{font-family:"Fredoka";font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:"Fredoka";font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/fredoka/files/fredoka-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:"Nunito";font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/nunito/files/nunito-latin-600-normal.woff2) format("woff2")}
+  @font-face{font-family:"Nunito";font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/@fontsource/nunito/files/nunito-latin-800-normal.woff2) format("woff2")}
+  :root{
+    --ink:#3a2e5c; --soft:#6d6391;
+    --faith:#ffb703; --faith-bg:#fff4d6;
+    --school:#4d96ff; --school-bg:#e3eeff;
+    --play:#2ec4b6; --play-bg:#dcf7f4;
+    --food:#ff7b54; --food-bg:#ffe6dc;
+    --rest:#9b72cf; --rest-bg:#efe6fb;
+    --care:#ef5da8; --care-bg:#fde3f1;
+    --me:#9b72cf;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-tap-highlight-color:transparent}
+  body{margin:0;color:var(--ink);font-family:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
+    background:linear-gradient(180deg,#bde0fe 0%,#fdf0ff 45%,#fff8e7 100%);min-height:100vh;overflow-x:hidden}
+  h1,h2,h3,.fun,button{font-family:"Fredoka",ui-rounded,"Segoe UI",system-ui,sans-serif}
+  button{cursor:pointer}
+  .hidden{display:none!important}
+
+  .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .cloud{position:absolute;font-size:64px;opacity:.75;animation:drift linear infinite;left:-10%}
+  .cloud:nth-child(1){top:6%;animation-duration:60s}
+  .cloud:nth-child(2){top:30%;animation-duration:85s;animation-delay:-30s;font-size:48px}
+  .cloud:nth-child(3){top:62%;animation-duration:70s;animation-delay:-50s;font-size:56px}
+  .spark{position:absolute;font-size:20px;animation:twinkle 3s ease-in-out infinite}
+  @keyframes drift{from{transform:translateX(0)}to{transform:translateX(125vw)}}
+  @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 60px}
+
+  /* top bar */
+  .topbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+  .topbar .right{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:none;background:#fff;color:var(--ink);padding:8px 14px;border-radius:99px;font-size:15px;
+    box-shadow:0 4px 0 rgba(58,46,92,.12);display:inline-flex;align-items:center;gap:6px;transition:transform .15s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.me{border:3px solid var(--me)}
+  .chip .av{font-size:22px;line-height:1}
+
+  header{text-align:center;margin:10px 0 14px}
+  .sun{font-size:72px;display:inline-block;animation:spin 18s linear infinite;filter:drop-shadow(0 6px 10px rgba(255,183,3,.45))}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  h1{font-size:clamp(28px,5.5vw,52px);margin:4px 0 0;line-height:1.08;
+     background:linear-gradient(90deg,#ff7b54,#ffb703,#2ec4b6,#4d96ff,#9b72cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{font-size:17px;color:var(--soft);margin:8px 0 0;font-weight:800}
+
+  /* panels */
+  .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:20px 0}
+  .panel{background:#fff;border-radius:26px;padding:18px 20px 52px;position:relative;overflow:hidden;cursor:pointer;text-align:left;
+    box-shadow:0 8px 0 rgba(58,46,92,.08),0 14px 30px rgba(58,46,92,.08);transition:transform .2s;border:3px solid var(--c);
+    background:linear-gradient(135deg,#fff,var(--bg));color:var(--ink);font-family:"Nunito",system-ui,sans-serif}
+  .panel:hover{transform:translateY(-4px) rotate(-.5deg)}
+  .panel h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px}
+  .panel .big{font-size:17px;font-weight:800;line-height:1.4}
+  .panel .ref{color:var(--soft);font-size:14px;margin-top:6px;font-weight:800}
+  .panel .play-badge{position:absolute;left:14px;right:14px;bottom:12px;background:var(--c);color:#fff;border-radius:99px;
+    padding:6px 12px;font-family:"Fredoka",system-ui,sans-serif;font-size:15px;text-align:center;animation:glow 2s ease-in-out infinite}
+  @keyframes glow{50%{filter:brightness(1.12);transform:scale(1.02)}}
+  .p-verse{--c:var(--faith);--bg:var(--faith-bg)}
+  .p-fruit{--c:var(--care);--bg:var(--care-bg)}
+  .p-garden{--c:var(--play);--bg:var(--play-bg);text-align:center}
+  .plant{font-size:56px;display:inline-block;animation:sway 2.6s ease-in-out infinite;transform-origin:bottom center}
+  .bar{height:16px;background:#e8f7f5;border-radius:99px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ec4b6,#ffb703);border-radius:99px;transition:width .6s cubic-bezier(.3,1.6,.5,1)}
+  .stars-count{font-weight:800;color:var(--soft);font-size:14px;margin-top:6px}
+
+  /* tabs */
+  .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 22px}
+  .tab{font-size:18px;border:none;padding:10px 20px;border-radius:99px;background:#fff;color:var(--ink);box-shadow:0 5px 0 rgba(58,46,92,.12);transition:transform .15s}
+  .tab:hover{transform:translateY(-2px)}
+  .tab.on{background:var(--ink);color:#fff;box-shadow:0 5px 0 #1f1838}
+
+  /* legend */
+  .legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 20px}
+  .legend button{background:#fff;padding:7px 14px;border-radius:99px;font-weight:700;font-size:15px;border:3px solid var(--c);
+     color:var(--ink);box-shadow:0 4px 0 var(--c);transition:transform .15s,background .2s}
+  .legend button:hover{transform:translateY(-3px) scale(1.05);background:var(--bg)}
+  .legend button.picked{background:var(--c);color:#fff}
+  .legend-hint{text-align:center;margin:-8px 0 20px;color:var(--soft);font-weight:800;font-size:14px}
+
+  /* timeline */
+  .timeline{position:relative}
+  .timeline::before{content:"";position:absolute;left:46px;top:10px;bottom:10px;width:6px;background:repeating-linear-gradient(180deg,#c9b8ef 0 14px,transparent 14px 26px);border-radius:6px}
+  .card{position:relative;display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:28px;
+        padding:14px 18px 14px 10px;margin:0 0 16px;box-shadow:0 7px 0 rgba(58,46,92,.08),0 12px 26px rgba(58,46,92,.07);
+        border-left:10px solid var(--c);opacity:0;transform:translateY(18px);animation:popin .55s cubic-bezier(.3,1.5,.5,1) forwards;transition:transform .2s}
+  .card:hover{transform:translateY(-3px) rotate(-.4deg)}
+  @keyframes popin{to{opacity:1;transform:none}}
+  .pic{width:86px;height:86px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:50px;position:relative;z-index:1;border:4px solid #fff;box-shadow:0 0 0 4px var(--c)}
+  .pic span{display:inline-block}
+  .time{display:inline-block;font-family:"Fredoka",system-ui,sans-serif;font-size:15px;background:var(--bg);padding:3px 12px;border-radius:99px;font-weight:700}
+  .card h2{margin:6px 0 2px;font-size:23px}
+  .card p{margin:0;color:var(--soft);font-weight:600;line-height:1.4}
+  .grow{margin-top:7px;font-size:14px;font-weight:800;color:#8a5a00;background:#fff4d6;display:inline-block;padding:4px 10px;border-radius:12px}
+  .star{width:58px;height:58px;border-radius:50%;border:3px dashed #d7cdee;background:#faf7ff;font-size:30px;display:grid;place-items:center;transition:transform .2s;filter:grayscale(1);opacity:.55}
+  .star:hover{transform:scale(1.1) rotate(10deg)}
+  .card.done .star{filter:none;opacity:1;border:3px solid #ffb703;background:#fff4d6;animation:boing .5s}
+  .card.done{background:linear-gradient(90deg,#fff,#fffaf0)}
+  .card.done h2{text-decoration:line-through wavy #ffb70399}
+  @keyframes boing{0%{transform:scale(.6)}60%{transform:scale(1.25) rotate(15deg)}100%{transform:scale(1)}}
+  .card.now{outline:4px solid var(--c);outline-offset:4px}
+  .card.flash{animation:flash 1.6s ease-out!important;opacity:1;transform:none}
+  @keyframes flash{0%{box-shadow:0 0 0 0 var(--c)}20%{box-shadow:0 0 0 14px var(--c);transform:scale(1.04)}100%{box-shadow:0 0 0 0 transparent}}
+  .nowtag{position:absolute;top:-12px;right:22px;background:#ff4d6d;color:#fff;font-family:"Fredoka",system-ui,sans-serif;padding:3px 12px;border-radius:99px;font-size:14px;animation:pulse 1.2s ease-in-out infinite;box-shadow:0 4px 0 #c9184a}
+  @keyframes pulse{50%{transform:scale(1.12)}}
+
+  .faith{--c:var(--faith);--bg:var(--faith-bg)} .school{--c:var(--school);--bg:var(--school-bg)}
+  .play{--c:var(--play);--bg:var(--play-bg)} .food{--c:var(--food);--bg:var(--food-bg)}
+  .rest{--c:var(--rest);--bg:var(--rest-bg)} .care{--c:var(--care);--bg:var(--care-bg)}
+
+  .a-bounce{animation:bounce 1.4s ease-in-out infinite} .a-sway{animation:sway 2.4s ease-in-out infinite;transform-origin:bottom center}
+  .a-wiggle{animation:wiggle 1.1s ease-in-out infinite} .a-float{animation:float 3s ease-in-out infinite}
+  .a-spin{animation:spin 6s linear infinite} .a-beat{animation:beat 1.3s ease-in-out infinite}
+  .a-rise{animation:rise 3s ease-in-out infinite} .a-flip{animation:flip 3s ease-in-out infinite}
+  .a-zoom{animation:zoom 2.5s ease-in-out infinite} .a-rock{animation:rock 2s ease-in-out infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+  @keyframes rise{0%,100%{transform:translateY(8px)}50%{transform:translateY(-6px)}}
+  @keyframes flip{0%,70%,100%{transform:rotateY(0)}85%{transform:rotateY(180deg)}}
+  @keyframes zoom{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
+  @keyframes rock{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-4px)}}
+
+  .actions{display:flex;gap:10px;justify-content:center;margin:26px 0 0;flex-wrap:wrap}
+  .btn{font-size:17px;border:none;padding:11px 22px;border-radius:99px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18);background:#4d96ff;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)} .btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+  .btn.purple{background:#9b72cf}.btn.green{background:#2ec4b6}.btn.orange{background:#ff7b54}.btn.gold{background:#f4a300}.btn.pink{background:#ef5da8}
+  .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 rgba(58,46,92,.12)}
+  .btn.small{font-size:14px;padding:7px 14px}
+
+  footer{text-align:center;margin-top:30px;color:var(--soft);font-weight:800;font-size:14px}
+  footer .fun{font-size:19px;color:var(--ink)}
+
+  /* overlays & modal */
+  .overlay{position:fixed;inset:0;z-index:50;background:rgba(58,46,92,.45);display:grid;place-items:center;padding:12px;animation:fade .2s}
+  @keyframes fade{from{opacity:0}}
+  .sheet{background:#fff;border-radius:30px;width:min(960px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:18px;position:relative;
+    animation:sheetin .35s cubic-bezier(.3,1.4,.5,1)}
+  @keyframes sheetin{from{transform:translateY(40px) scale(.96);opacity:0}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .sheet-head h2{margin:0;font-size:24px}
+  .x{border:none;background:#f1ecfb;color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:22px;flex:none}
+  .hubtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .hubtabs button{border:none;background:#f1ecfb;color:var(--ink);padding:9px 16px;border-radius:99px;font-size:16px}
+  .hubtabs button.on{background:var(--ink);color:#fff}
+
+  .stage{position:relative;height:min(62vh,540px);min-height:340px;border-radius:24px;overflow:hidden;
+    background:linear-gradient(180deg,#a9d6ff 0%,#e8f4ff 55%,#fff6dd 100%);touch-action:none;user-select:none;-webkit-user-select:none}
+  .stage canvas{display:block;width:100%;height:100%}
+  .hud{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;pointer-events:none;align-items:center}
+  .hud .pill{background:rgba(255,255,255,.92);border-radius:18px;padding:8px 14px;font-weight:800;box-shadow:0 4px 0 rgba(58,46,92,.1);text-align:center;max-width:100%}
+  .hud .sentence{font-size:17px;line-height:1.5}
+  .hud .sentence .got{color:#2a8a3e}
+  .hud .sentence .todo{color:#c5bce0}
+  .hud-bottom{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+  .loading{position:absolute;inset:0;display:grid;place-items:center;font-family:"Fredoka",system-ui,sans-serif;font-size:22px;color:var(--soft)}
+  .win{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.55);animation:fade .3s}
+  .win .box{background:#fff;border-radius:26px;padding:20px 22px;text-align:center;max-width:440px;margin:10px;box-shadow:0 10px 30px rgba(58,46,92,.2);animation:sheetin .4s cubic-bezier(.3,1.5,.5,1)}
+  .win .box .em{font-size:64px;animation:bounce 1s infinite}
+  .win h3{margin:4px 0;font-size:24px}
+  .win p{font-weight:800;color:var(--soft);margin:6px 0 12px}
+
+  /* sing-along video */
+  .video{position:relative;height:min(64vh,560px);min-height:380px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#7fc8ff,#d9f0ff 60%,#fff4d6)}
+  .video .v-sun{position:absolute;top:14px;right:18px;font-size:64px;animation:spin 14s linear infinite}
+  .video .v-cloud{position:absolute;font-size:56px;opacity:.9;animation:drift linear infinite;left:-15%}
+  .video .hills{position:absolute;left:-10%;right:-10%;bottom:-60px;height:200px;background:radial-gradient(ellipse at 30% 0,#7ed957 0 55%,transparent 56%),radial-gradient(ellipse at 75% 10%,#5cc94a 0 55%,transparent 56%)}
+  .video .singer{position:absolute;bottom:26px;left:8%;font-size:74px;transition:transform .12s}
+  .video .singer.hop{transform:translateY(-22px) rotate(-6deg)}
+  .video .buddy{position:absolute;bottom:30px;right:9%;font-size:60px;animation:bounce 1.2s ease-in-out infinite}
+  .video .note{position:absolute;font-size:30px;animation:noteup 2s ease-out forwards;pointer-events:none}
+  @keyframes noteup{from{opacity:1;transform:translateY(0) rotate(0)}to{opacity:0;transform:translateY(-220px) rotate(30deg)}}
+  .video .lyrics{position:absolute;left:50%;top:16px;transform:translateX(-50%);width:min(700px,92%);max-height:58%;overflow:hidden;
+     background:rgba(255,255,255,.88);border-radius:22px;padding:12px 16px;text-align:center;box-shadow:0 6px 0 rgba(58,46,92,.1);scroll-behavior:smooth}
+  .lyrics .sec{font-family:"Fredoka",system-ui,sans-serif;color:var(--soft);font-size:15px;margin:10px 0 2px}
+  .lyrics .line{font-size:clamp(18px,3.2vw,26px);font-weight:800;line-height:1.55}
+  .lyrics .w{display:inline-block;padding:0 3px;border-radius:8px;transition:all .15s;color:#8f86b3}
+  .lyrics .w.sung{color:var(--ink)}
+  .lyrics .w.on{color:#fff;background:#ff7b54;transform:scale(1.18) translateY(-3px)}
+  .lyrics .w.blank{color:transparent;border-bottom:3px dashed #b9addf;min-width:2.2em}
+  .lyrics .w.blank.sung,.lyrics .w.blank.on{color:inherit;border-bottom-color:transparent}
+  .lyrics .w.blank.on{color:#fff}
+  .video .rainbow{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;animation:fade .6s}
+  .controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .controls select{font-family:"Fredoka",system-ui,sans-serif;font-size:15px;padding:7px 10px;border-radius:12px;border:2px solid #e1d8f5}
+
+  /* verse library */
+  .vlist{display:grid;gap:10px}
+  .vitem{border:3px solid #f1ecfb;border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+  .vitem.cur{border-color:var(--faith);background:var(--faith-bg)}
+  .vitem .wk{font-family:"Fredoka",system-ui,sans-serif;color:var(--soft);font-size:14px}
+  .vitem .t{font-weight:800}
+  .vitem .r{color:var(--soft);font-weight:800;font-size:14px}
+  .vbtns{display:flex;flex-direction:column;gap:6px}
+  textarea{width:100%;min-height:110px;font:inherit;font-size:16px;border:3px solid #e1d8f5;border-radius:16px;padding:10px}
+
+  /* profiles */
+  .profiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:14px 0}
+  .pcard{border:none;background:#fff;border-radius:24px;padding:18px 10px;text-align:center;box-shadow:0 6px 0 var(--pc),0 0 0 3px var(--pc) inset;position:relative;transition:transform .15s;color:var(--ink)}
+  .pcard:hover{transform:translateY(-4px)}
+  .pcard .pav{font-size:56px;display:block;animation:bounce 2s ease-in-out infinite}
+  .pcard .pn{font-size:20px;display:block;margin-top:4px}
+  .pcard .ps{font-family:"Nunito",system-ui,sans-serif;font-weight:800;color:var(--soft);font-size:13px}
+  .pcard .edit{position:absolute;top:6px;right:6px;border:none;background:#f1ecfb;border-radius:50%;width:32px;height:32px;font-size:15px}
+  .pcard.add{box-shadow:0 6px 0 #d7cdee,0 0 0 3px #d7cdee inset;border:3px dashed transparent}
+  .form label{display:block;font-family:"Fredoka",system-ui,sans-serif;font-size:17px;margin:12px 0 6px}
+  .form input[type=text]{width:100%;font:inherit;font-size:20px;font-weight:800;padding:10px 14px;border-radius:16px;border:3px solid #e1d8f5;color:var(--ink)}
+  .pick{display:flex;flex-wrap:wrap;gap:8px}
+  .pick button{border:3px solid #eee;background:#fff;border-radius:16px;font-size:30px;width:56px;height:56px;padding:0}
+  .pick button.on{border-color:var(--ink);transform:scale(1.1)}
+  .pick .sw{width:44px;height:44px;border-radius:50%}
+
+  /* stats */
+  .stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+  .stat-nav{display:flex;align-items:center;gap:8px;font-family:"Fredoka",system-ui,sans-serif;font-size:20px}
+  .stat-nav button{border:none;background:#f1ecfb;border-radius:50%;width:40px;height:40px;font-size:18px}
+  .bigstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .bigstat div{background:var(--faith-bg);border-radius:18px;padding:12px;text-align:center;font-weight:800;color:var(--soft)}
+  .bigstat b{display:block;font-family:"Fredoka",system-ui,sans-serif;font-size:32px;color:var(--ink)}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal .dh{text-align:center;font-family:"Fredoka",system-ui,sans-serif;color:var(--soft);font-size:14px}
+  .cal .d{background:#faf7ff;border-radius:14px;min-height:62px;padding:6px;text-align:center;font-weight:800;font-size:13px;color:var(--soft)}
+  .cal .d b{display:block;font-size:18px;color:var(--ink);font-family:"Fredoka",system-ui,sans-serif}
+  .cal .d.has{background:linear-gradient(180deg,#fff4d6,#ffe39a)}
+  .cal .d.today{outline:3px solid #ff7b54}
+  .yr{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:220px;padding-top:20px}
+  .yr .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+  .yr .b{width:100%;background:linear-gradient(180deg,#ffb703,#ff7b54);border-radius:10px 10px 4px 4px;min-height:4px;transition:height .6s cubic-bezier(.3,1.4,.5,1)}
+  .yr .n{font-family:"Fredoka",system-ui,sans-serif;font-size:13px}
+  .yr .m{font-weight:800;color:var(--soft);font-size:12px}
+
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-family:"Fredoka",system-ui,sans-serif;
+     font-size:17px;padding:10px 20px;border-radius:99px;z-index:90;transition:transform .35s cubic-bezier(.3,1.5,.5,1);box-shadow:0 6px 0 #1f1838;max-width:92vw;text-align:center}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  .confetti{position:fixed;top:-30px;font-size:26px;z-index:95;pointer-events:none;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+  @media (max-width:600px){
+    .card{grid-template-columns:72px 1fr auto;padding:12px 12px 12px 8px}
+    .pic{width:64px;height:64px;font-size:36px} .star{width:46px;height:46px;font-size:24px}
+    .timeline::before{left:36px} .card h2{font-size:19px}
+    .sheet{padding:12px;border-radius:24px} .chip{font-size:14px;padding:7px 11px}
+    .cal .d{min-height:48px;font-size:11px} .cal .d b{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation-duration:0s!important;animation-iteration-count:1!important}}
+  @media print{
+    body{background:#fff} .sky,.tabs,.actions,.p-garden,.nowtag,.legend-hint,#toast,.topbar,.play-badge,.overlay{display:none!important}
+    *{animation:none!important;opacity:1!important;transform:none!important}
+    .card{break-inside:avoid;box-shadow:none;border:2px solid #eee;border-left:10px solid var(--c);margin-bottom:8px;padding:8px}
+    .panel{box-shadow:none;padding-bottom:18px}
+  }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true">
+  <div class="cloud">☁️</div><div class="cloud">☁️</div><div class="cloud">☁️</div>
+  <div class="spark" style="top:12%;left:8%">✨</div><div class="spark" style="top:22%;right:10%;animation-delay:1s">⭐</div>
+  <div class="spark" style="top:48%;left:4%;animation-delay:2s">💫</div><div class="spark" style="top:70%;right:6%;animation-delay:.5s">✨</div>
+  <div class="spark" style="top:88%;left:12%;animation-delay:1.5s">⭐</div>
+</div>
+
+<div class="wrap">
+  <div class="topbar">
+    <button class="chip me" id="whoBtn" title="Switch profile"><span class="av" id="meAv">🙂</span><span id="meName">Profile</span> ▾</button>
+    <div class="right">
+      <button class="chip" id="starsBtn">⭐ <b id="totalStars">0</b> My Stars</button>
+      <button class="chip" id="shareBtn">📤 Share</button>
+      <button class="chip hidden" id="installBtn">📲 Install</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="sun" aria-hidden="true">🌞</div>
+    <h1><span id="hName">My</span><br>Growing with Jesus Day!</h1>
+    <p class="tagline">“And Jesus increased in wisdom and stature, and in favour with God and man.” – Luke 2:52</p>
+  </header>
+
+  <section class="panels">
+    <button class="panel p-verse" id="verseP">
+      <h3><span class="a-bounce" style="display:inline-block">📜</span> This Week's Memory Verse</h3>
+      <div class="big" id="verse"></div>
+      <div class="ref" id="verseRef"></div>
+      <div class="play-badge">🎈 3D Verse Game · 🎵 Sing-along</div>
+    </button>
+    <button class="panel p-fruit" id="fruitP">
+      <h3><span class="a-sway" style="display:inline-block">🍇</span> Fruit of the Spirit Today</h3>
+      <div class="big" id="fruit"></div>
+      <div class="ref" id="fruitTip"></div>
+      <div class="play-badge">🧺 3D Fruit Catch · 🎵 Fruit Song</div>
+    </button>
+    <button class="panel p-garden" id="gardenP">
+      <h3 style="justify-content:center">My Faith Garden</h3>
+      <div class="plant" id="plant">🌰</div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="stars-count" id="count">Tap the ⭐ after each step to grow your garden!</div>
+      <div class="play-badge">🌻 3D Garden · ⭐ My Stars · 🎵 Song</div>
+    </button>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab" data-day="school">🏫 School Days</button>
+    <button class="tab" data-day="saturday">🎈 Saturday</button>
+    <button class="tab" data-day="sunday">⛪ Sunday</button>
+  </nav>
+
+  <div class="legend">
+    <button class="faith" data-cat="faith">🙏 Time with God</button>
+    <button class="school" data-cat="school">📚 Learning</button>
+    <button class="play" data-cat="play">🎉 Play</button>
+    <button class="food" data-cat="food">🍽️ Food</button>
+    <button class="care" data-cat="care">💖 Helping &amp; Care</button>
+    <button class="rest" data-cat="rest">😴 Rest</button>
+  </div>
+  <p class="legend-hint">👆 Tap a bubble to jump to that time – tap again for the next one!</p>
+
+  <main class="timeline" id="timeline"></main>
+
+  <div class="actions">
+    <button class="btn" onclick="window.print()">🖨️ Print my timetable</button>
+    <button class="btn purple" id="resetBtn">🔄 Clear today's stars</button>
+  </div>
+
+  <footer>
+    <div class="fun">“We love him, because he first loved us.” – 1 John 4:19 💛</div>
+    <div style="margin-top:6px">Verses: King James Version (public domain), same references as the NKJV. Parents can tap ✏️ in the verse library to use their own Bible's wording.</div>
+  </footer>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+             set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const toMin=t=>{const[h,m]=t.split(":").map(Number);return h*60+m};
+const fmt=t=>{let[h,m]=t.split(":").map(Number);const ap=h>=12?"pm":"am";h=h%12||12;return h+":"+pad(m)+" "+ap};
+let toastT;
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),2600)}
+function rain(n=45){const bits=["🎉","⭐","🌸","💛","🎈","✨","🌻"];for(let i=0;i<n;i++){const c=document.createElement("div");c.className="confetti";c.textContent=bits[i%bits.length];c.style.left=Math.random()*100+"vw";c.style.animationDuration=(2.5+Math.random()*2.5)+"s";c.style.animationDelay=Math.random()*1.2+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),6500)}}
+function say(text,rate=.85){try{if(!("speechSynthesis"in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/\bLORD\b/g,"Lord"));u.rate=rate;u.pitch=1.15;speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+
+/* ================= data ================= */
+const days={
+  school:[
+    ["06:00","06:15","faith","🌅","a-rise","Rise & Shine!","Wake up with a smile and say, “Good morning, Jesus! Thank You for a brand-new day.”"],
+    ["06:15","06:35","faith","📖","a-flip","Quiet Time with God","Read a Bible story, say this week's memory verse and talk to God in prayer.","Grow tip: tell God one thing you're thankful for and one thing you need help with."],
+    ["06:35","07:05","care","🪥","a-wiggle","Get Ready","Brush teeth, bath, put on uniform and make your bed – all by yourself!"],
+    ["07:05","07:35","food","🥣","a-bounce","Breakfast & Blessing","Pray before you eat and say your memory verse to the family."],
+    ["07:35","08:00","faith","🎒","a-zoom","Off to School","A family prayer for a safe, happy day and a big hug goodbye.","Grow tip: ask Jesus to help you be a good friend today."],
+    ["08:00","14:00","school","🏫","a-float","School Time","Listen well, learn lots and shine Jesus' light by being kind to everyone."],
+    ["14:00","14:45","food","🍱","a-bounce","Home & Lunch","Wash up, enjoy lunch and share the best part of your school day."],
+    ["14:45","15:30","rest","😴","a-rock","Rest Time","A little nap, or quiet reading with soft worship music."],
+    ["15:30","16:10","play","🛝","a-bounce","Play Time!","Run, jump, ride, skip! Play outside and enjoy God's wonderful world."],
+    ["16:10","16:30","food","🍎","a-wiggle","Snack & Get Set","Yummy snack, drink water and pack your bag for tuition."],
+    ["16:30","18:00","school","✏️","a-sway","Tuition","Do your best – God gave you a clever mind!"],
+    ["18:00","18:30","play","🎨","a-spin","Free Play & Create","Draw, build, colour or craft. Make something beautiful like our Creator does!"],
+    ["18:30","19:20","school","📚","a-flip","Study Time","Homework and revision. Ask for help when something is tricky."],
+    ["19:20","20:00","care","🤝","a-beat","Helping Hands & Praise","Tidy your toys, help set the table and sing a worship song together.","Grow tip: serving others is serving Jesus!"],
+    ["20:00","20:30","food","🍽️","a-bounce","Family Dinner","Thank God for the food and share: “Where did I see God today?”"],
+    ["20:30","21:00","faith","🙏","a-beat","Family Devotion","Bible story, worship and pray for family, friends and others.","Grow tip: take turns praying for someone else."],
+    ["21:00","21:30","rest","🌙","a-float","Sleepy Prayers & Lights Out","Pyjamas on. Thank God for 3 good things today. Sweet dreams! 💤"]
+  ],
+  saturday:[
+    ["09:00","09:15","faith","🌅","a-rise","Rise & Shine!","A lovely lie-in! Thank God for the weekend."],
+    ["09:15","09:45","faith","📖","a-flip","Quiet Time with God","Bible story, memory verse and prayer.","Grow tip: play the Verse Balloon game to practise this week's verse!"],
+    ["09:45","10:30","food","🥞","a-bounce","Family Breakfast","A slow, happy breakfast together with a thank-you prayer."],
+    ["10:30","11:15","care","🧹","a-wiggle","Helping Hands","Tidy your room and help with one job around the house."],
+    ["11:15","13:00","play","🚲","a-zoom","Family Adventure","Park, garden, cycling or a nature walk – spot 5 things God made!"],
+    ["13:00","14:00","food","🍝","a-bounce","Lunch","Lunch together and share what you enjoyed most."],
+    ["14:00","14:45","rest","😴","a-rock","Rest Time","Nap, audiobook or quiet reading."],
+    ["14:45","15:30","play","✂️","a-sway","Creative Bible Craft","Make a craft or poster about this week's memory verse."],
+    ["15:30","16:15","school","📚","a-flip","Reading & Light Study","Read a fun book and review the week's lessons."],
+    ["16:15","17:30","play","⚽","a-spin","Play with Friends","Games, ball, skipping – play fair and share!"],
+    ["17:30","18:30","care","💌","a-beat","Kindness Project","Make a card, call grandparents or bake for a neighbour.","Grow tip: “love one another” – John 13:34."],
+    ["18:30","19:30","play","🧩","a-wiggle","Free Play","Puzzles, building blocks, drawing or dress-up."],
+    ["19:30","20:00","care","👗","a-float","Get Ready for Church","Lay out your Sunday clothes and Bible."],
+    ["20:00","20:30","food","🍽️","a-bounce","Family Dinner","Thank God for a wonderful Saturday."],
+    ["20:30","21:00","faith","🙏","a-beat","Family Devotion","Worship, Bible story and prayer together."],
+    ["21:00","21:30","rest","🌙","a-float","Sleepy Prayers & Lights Out","Thank God for 3 good things today. 💤"]
+  ],
+  sunday:[
+    ["08:00","08:10","faith","🌅","a-rise","Rise & Shine – It's the Lord's Day!","A new memory verse starts today! 📜"],
+    ["08:10","08:35","food","🥣","a-bounce","Breakfast & Worship Songs","Sing this week's verse song while you eat."],
+    ["08:35","09:00","care","👗","a-wiggle","Get Dressed for Church","Sunday best on, Bible and offering ready. (Clothes were laid out last night!)"],
+    ["09:00","12:00","faith","⛪","a-float","Church & Sunday School","Worship, learn God's Word and make church friends.","Grow tip: remember one thing your teacher said."],
+    ["12:00","13:30","food","🍲","a-bounce","Family Lunch","Lunch together – share what you learned at church."],
+    ["13:30","15:00","rest","😴","a-rock","Rest Time","God rested too! Nap or quiet time."],
+    ["15:00","16:30","play","🪁","a-sway","Family Play Time","Board games, kite flying or a walk together."],
+    ["16:30","17:30","faith","🖍️","a-spin","New Verse Fun","Play the 3D verse game and sing the new memory verse together.","Grow tip: teaching others helps you remember!"],
+    ["17:30","18:30","play","🧸","a-wiggle","Free Play","Play quietly and get ready for the week."],
+    ["18:30","19:30","school","🎒","a-zoom","Ready for Monday","Pack school bag, check homework, iron uniform."],
+    ["19:30","20:00","care","🎵","a-beat","Praise & Helping Hands","Help set the table and sing a song of praise."],
+    ["20:00","20:30","food","🍽️","a-bounce","Family Dinner","Thank God for a restful Lord's Day."],
+    ["20:30","21:00","faith","🙏","a-beat","Family Devotion","Pray for the new week, school and teachers."],
+    ["21:00","21:30","rest","🌙","a-float","Sleepy Prayers & Lights Out","Thank God for 3 good things today. 💤"]
+  ]
+};
+
+/* 52 weekly memory verses (index = week of the year, new verse every Sunday).
+   Text: King James Version (public domain). References match the NKJV. */
+const VERSES=[
+ ["Genesis 1:1","In the beginning God created the heaven and the earth."],
+ ["Psalm 118:24","This is the day which the LORD hath made; we will rejoice and be glad in it."],
+ ["Philippians 4:13","I can do all things through Christ which strengtheneth me."],
+ ["Psalm 119:105","Thy word is a lamp unto my feet, and a light unto my path."],
+ ["1 John 4:19","We love him, because he first loved us."],
+ ["Ephesians 6:1","Children, obey your parents in the Lord: for this is right."],
+ ["Psalm 136:1","O give thanks unto the LORD; for he is good: for his mercy endureth for ever."],
+ ["Proverbs 3:5","Trust in the LORD with all thine heart; and lean not unto thine own understanding."],
+ ["John 3:16","For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."],
+ ["Psalm 56:3","What time I am afraid, I will trust in thee."],
+ ["Psalm 23:1","The LORD is my shepherd; I shall not want."],
+ ["John 13:34","A new commandment I give unto you, That ye love one another; as I have loved you, that ye also love one another."],
+ ["1 Thessalonians 5:17","Pray without ceasing."],
+ ["John 14:6","Jesus saith unto him, I am the way, the truth, and the life: no man cometh unto the Father, but by me."],
+ ["Romans 3:23","For all have sinned, and come short of the glory of God;"],
+ ["Romans 6:23","For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord."],
+ ["1 John 1:9","If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness."],
+ ["Psalm 150:6","Let every thing that hath breath praise the LORD. Praise ye the LORD."],
+ ["Matthew 5:16","Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven."],
+ ["Ephesians 4:32","And be ye kind one to another, tenderhearted, forgiving one another, even as God for Christ's sake hath forgiven you."],
+ ["Proverbs 17:17","A friend loveth at all times, and a brother is born for adversity."],
+ ["Colossians 3:20","Children, obey your parents in all things: for this is well pleasing unto the Lord."],
+ ["Luke 2:52","And Jesus increased in wisdom and stature, and in favour with God and man."],
+ ["Psalm 46:1","God is our refuge and strength, a very present help in trouble."],
+ ["Hebrews 13:8","Jesus Christ the same yesterday, and to day, and for ever."],
+ ["Psalm 139:14","I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well."],
+ ["Proverbs 15:1","A soft answer turneth away wrath: but grievous words stir up anger."],
+ ["1 Peter 5:7","Casting all your care upon him; for he careth for you."],
+ ["Psalm 34:8","O taste and see that the LORD is good: blessed is the man that trusteth in him."],
+ ["Joshua 1:9","Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest."],
+ ["Galatians 5:22","But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith,"],
+ ["Matthew 22:37","Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind."],
+ ["John 8:12","I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life."],
+ ["John 10:11","I am the good shepherd: the good shepherd giveth his life for the sheep."],
+ ["Psalm 100:2","Serve the LORD with gladness: come before his presence with singing."],
+ ["Psalm 19:1","The heavens declare the glory of God; and the firmament sheweth his handywork."],
+ ["1 Thessalonians 5:18","In every thing give thanks: for this is the will of God in Christ Jesus concerning you."],
+ ["Proverbs 20:11","Even a child is known by his doings, whether his work be pure, and whether it be right."],
+ ["1 Timothy 4:12","Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity."],
+ ["Psalm 4:8","I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety."],
+ ["Matthew 6:33","But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you."],
+ ["Acts 16:31","Believe on the Lord Jesus Christ, and thou shalt be saved, and thy house."],
+ ["Isaiah 41:10","Fear thou not; for I am with thee: be not dismayed; for I am thy God: I will strengthen thee; yea, I will help thee."],
+ ["Romans 8:28","And we know that all things work together for good to them that love God, to them who are the called according to his purpose."],
+ ["Matthew 19:14","Suffer little children, and forbid them not, to come unto me: for of such is the kingdom of heaven."],
+ ["Philippians 4:4","Rejoice in the Lord alway: and again I say, Rejoice."],
+ ["Mark 10:27","With God all things are possible."],
+ ["Matthew 28:20","Lo, I am with you alway, even unto the end of the world."],
+ ["2 Corinthians 9:7","God loveth a cheerful giver."],
+ ["John 1:1","In the beginning was the Word, and the Word was with God, and the Word was God."],
+ ["Isaiah 9:6","For unto us a child is born, unto us a son is given: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."],
+ ["Luke 2:11","For unto you is born this day in the city of David a Saviour, which is Christ the Lord."]
+];
+let verseEdits=store.get("gwj_verse_edits",{});
+const vRef=i=>VERSES[i][0];
+const vText=i=>verseEdits[VERSES[i][0]]||VERSES[i][1];
+function weekIndex(d=new Date()){const j=new Date(d.getFullYear(),0,1);const doy=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-j)/864e5);return Math.floor((doy+j.getDay())/7)%52}
+
+/* Fruit of the Spirit – names as listed in Galatians 5:22-23 (NKJV) */
+const FRUITS=[
+ ["❤️","Love","Give someone a hug or a kind word today.","🍎",0xff4d6d],
+ ["😄","Joy","Smile and sing a happy song to Jesus.","🍊",0xff9f1c],
+ ["🕊️","Peace","When you feel upset, take a deep breath and pray.","🍐",0xa7d948],
+ ["⏳","Longsuffering","Be patient – wait for your turn without complaining.","🍇",0x8e5bd6],
+ ["🤗","Kindness","Share a toy or help a friend at school.","🍓",0xef476f],
+ ["🌟","Goodness","Tell the truth, even when it's hard.","🍒",0xd62839],
+ ["🙌","Faithfulness","Keep your promises today.","🍑",0xffa07a],
+ ["🐑","Gentleness","Use soft hands and soft words all day.","🍌",0xffd23f],
+ ["🎯","Self-control","Stop and think before you act.","🍍",0xf4b400]
+];
+const OOPS=[["😠","Grumpy"],["😤","Selfish"],["🙊","Unkind words"],["😒","Jealous"],["🤥","Fibbing"]];
+function dayOfYear(d=new Date()){return Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),0,1))/864e5)}
+
+/* ================= profiles & stars ================= */
+const AVATARS=["👧","👦","🧒","👧🏽","👦🏽","👧🏾","👦🏾","👧🏻","👦🏻","👸","🤴","🦸‍♀️","🦸‍♂️","🐑","🦁","🐰","🦋","🐥","🌻","⭐"];
+const COLORS=["#9b72cf","#ff7b54","#ffb703","#2ec4b6","#4d96ff","#ef5da8","#43aa8b","#f15bb5"];
+let profiles=store.get("gwj_profiles",[]), activeId=store.get("gwj_active",null);
+const me=()=>profiles.find(p=>p.id===activeId);
+const starKey=id=>"gwj_stars_"+id;
+const starsOf=(id=activeId)=>store.get(starKey(id),{});
+function setStars(o){store.set(starKey(activeId),o)}
+function totalOf(o){let n=0;for(const k in o)n+=o[k].length;return n}
+
+function applyProfile(){
+  const p=me(); if(!p) return;
+  document.documentElement.style.setProperty("--me",p.color);
+  $("#meAv").textContent=p.avatar; $("#meName").textContent=p.name;
+  $("#hName").textContent=p.name+"'s";
+  $("#totalStars").textContent=totalOf(starsOf());
+  render();
+}
+
+function openProfiles(force){
+  const ov=document.createElement("div"); ov.className="overlay";
+  const draw=()=>{
+    ov.innerHTML=`<div class="sheet" style="max-width:720px">
+      <div class="sheet-head"><h2>👋 Who's growing with Jesus today?</h2>${(!force&&profiles.length)?'<button class="x" data-x>✕</button>':""}</div>
+      <p style="margin:0;color:var(--soft);font-weight:800">Each child gets their own profile and their own stars.</p>
+      <div class="profiles">${profiles.map(p=>`<button class="pcard" data-id="${p.id}" style="--pc:${p.color}">
+          <span class="edit" data-edit="${p.id}" role="button" aria-label="Edit">✏️</span>
+          <span class="pav">${p.avatar}</span><span class="pn">${esc(p.name)}</span><span class="ps">⭐ ${totalOf(starsOf(p.id))} stars</span></button>`).join("")}
+        <button class="pcard add" data-new><span class="pav">➕</span><span class="pn">New profile</span><span class="ps">Add a child</span></button>
+      </div></div>`;
+    ov.querySelector("[data-x]")?.addEventListener("click",()=>ov.remove());
+    ov.querySelectorAll(".pcard[data-id]").forEach(b=>b.onclick=e=>{
+      if(e.target.closest("[data-edit]")){edit(profiles.find(p=>p.id===b.dataset.id));return}
+      activeId=b.dataset.id; store.set("gwj_active",activeId); ov.remove(); applyProfile(); toast("Hi "+me().name+"! "+me().avatar);
+    });
+    ov.querySelector("[data-new]").onclick=()=>edit(null);
+  };
+  const edit=p=>{
+    const isNew=!p; let av=p?p.avatar:AVATARS[0], col=p?p.color:COLORS[profiles.length%COLORS.length];
+    ov.innerHTML=`<div class="sheet form" style="max-width:600px">
+      <div class="sheet-head"><h2>${isNew?"✨ New profile":"✏️ Edit profile"}</h2><button class="x" data-back>←</button></div>
+      <label>My name</label><input type="text" id="pfName" maxlength="20" placeholder="Type your name" value="${p?esc(p.name):""}">
+      <label>Pick my picture</label><div class="pick" id="pfAv">${AVATARS.map(a=>`<button data-a="${a}" class="${a===av?"on":""}">${a}</button>`).join("")}</div>
+      <label>Pick my colour</label><div class="pick" id="pfCol">${COLORS.map(c=>`<button data-c="${c}" class="${c===col?"on":""}" style="padding:4px"><span class="sw" style="display:block;background:${c};width:100%;height:100%;border-radius:12px"></span></button>`).join("")}</div>
+      <div class="actions" style="justify-content:space-between">
+        ${isNew?"<span></span>":'<button class="btn ghost" data-del>🗑️ Delete</button>'}
+        <button class="btn green" data-save>💾 Save</button></div></div>`;
+    ov.querySelector("[data-back]").onclick=draw;
+    ov.querySelectorAll("#pfAv button").forEach(b=>b.onclick=()=>{av=b.dataset.a;ov.querySelectorAll("#pfAv button").forEach(x=>x.classList.toggle("on",x===b))});
+    ov.querySelectorAll("#pfCol button").forEach(b=>b.onclick=()=>{col=b.dataset.c;ov.querySelectorAll("#pfCol button").forEach(x=>x.classList.toggle("on",x===b))});
+    ov.querySelector("[data-save]").onclick=()=>{
+      const name=ov.querySelector("#pfName").value.trim(); if(!name){toast("Please type a name 🙂");return}
+      if(isNew){const np={id:"p"+Date.now().toString(36),name,avatar:av,color:col};profiles.push(np);activeId=np.id;store.set("gwj_active",activeId)}
+      else Object.assign(p,{name,avatar:av,color:col});
+      store.set("gwj_profiles",profiles); ov.remove(); applyProfile(); if(isNew){rain(25);toast("Welcome, "+name+"! 🎉")}
+    };
+    ov.querySelector("[data-del]")?.addEventListener("click",()=>{
+      if(!confirm("Delete "+p.name+"'s profile and all their stars?"))return;
+      profiles=profiles.filter(x=>x.id!==p.id); store.set("gwj_profiles",profiles);
+      try{localStorage.removeItem(starKey(p.id))}catch(e){}
+      if(activeId===p.id){activeId=profiles[0]?.id||null;store.set("gwj_active",activeId)}
+      if(activeId) applyProfile(); force=!activeId; draw();
+    });
+    setTimeout(()=>ov.querySelector("#pfName").focus(),50);
+  };
+  document.body.appendChild(ov);
+  profiles.length?draw():edit(null);
+}
+
+/* ================= timetable ================= */
+let current=(()=>{const d=new Date().getDay();return d===0?"sunday":d===6?"saturday":"school"})();
+function isTodayTab(){const d=new Date().getDay();return (current==="sunday"&&d===0)||(current==="saturday"&&d===6)||(current==="school"&&d>0&&d<6)}
+function todayDone(){return starsOf()[dkey(new Date())]||[]}
+
+function render(){
+  $$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.day===current));
+  const list=days[current], tl=$("#timeline"), now=new Date(), nowMin=now.getHours()*60+now.getMinutes();
+  const done=todayDone(), today=isTodayTab();
+  tl.innerHTML="";
+  list.forEach((s,i)=>{
+    const [st,en,cat,emo,anim,title,desc,tip]=s, id=current+"-"+i, isNow=today&&nowMin>=toMin(st)&&nowMin<toMin(en);
+    const el=document.createElement("article");
+    el.className=`card ${cat}${today&&done.includes(id)?" done":""}${isNow?" now":""}`;
+    el.style.animationDelay=(i*0.05)+"s";
+    el.innerHTML=`${isNow?'<div class="nowtag">⏰ Right now!</div>':""}
+      <div class="pic"><span class="${anim}" style="animation-delay:${(i%5)*.2}s">${emo}</span></div>
+      <div><span class="time">${fmt(st)} – ${fmt(en)}</span><h2>${title}</h2><p>${desc}</p>${tip?`<div class="grow">✝️ ${tip}</div>`:""}</div>
+      <button class="star" aria-label="Mark ${title} done">⭐</button>`;
+    el.querySelector(".star").onclick=e=>toggleStar(id,el,e.currentTarget);
+    tl.appendChild(el);
+    if(isNow) setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),700);
+  });
+  updateGarden(false);
+}
+function toggleStar(id,el,btn){
+  if(!me()){openProfiles(true);return}
+  if(!isTodayTab()){toast("Stars are for today's timetable – tap the "+({0:"Sunday",6:"Saturday"}[new Date().getDay()]||"School Days")+" tab ⭐");return}
+  const all=starsOf(), k=dkey(new Date()), arr=all[k]||[];
+  const on=!arr.includes(id);
+  all[k]=on?[...arr,id]:arr.filter(x=>x!==id); if(!all[k].length) delete all[k];
+  setStars(all); el.classList.toggle("done",on);
+  $("#totalStars").textContent=totalOf(all);
+  if(on){burst(btn);sfx("ding");toast("+1 ⭐  Great job, "+me().name+"!")}
+  updateGarden(on);
+}
+function updateGarden(celebrate){
+  const total=days[current].length, done=isTodayTab()?todayDone().filter(x=>x.startsWith(current+"-")).length:0, pct=done/total;
+  $("#bar").style.width=(pct*100)+"%";
+  $("#plant").textContent=["🌰","🌱","🌿","🪴","🌷","🌻"][done===0?0:Math.min(5,1+Math.floor(pct*4.99))];
+  $("#count").textContent=done===0?"Tap the ⭐ after each step to grow your garden!":`${done} of ${total} stars today – ${done===total?"in full bloom! 🌻":"keep growing! 🌱"}`;
+  if(celebrate&&done===total){rain();setTimeout(()=>toast("🏆 Well done, thou good and faithful servant! – Matthew 25:21"),400)}
+}
+function burst(btn){const r=btn.getBoundingClientRect();["⭐","✨","💛","🌟"].forEach((e,i)=>{const s=document.createElement("div");s.textContent=e;Object.assign(s.style,{position:"fixed",left:r.left+20+"px",top:r.top+10+"px",fontSize:"22px",zIndex:70,pointerEvents:"none",transition:"all .8s ease-out"});document.body.appendChild(s);requestAnimationFrame(()=>{const a=i*Math.PI/2+.6;s.style.transform=`translate(${Math.cos(a)*60}px,${Math.sin(a)*60}px) scale(1.4)`;s.style.opacity=0});setTimeout(()=>s.remove(),900)})}
+
+$$(".tab").forEach(b=>b.onclick=()=>{current=b.dataset.day;lastJump={};render()});
+let lastJump={};
+const catNames={faith:"Time with God",school:"Learning",play:"Play",food:"Food",care:"Helping & Care",rest:"Rest"};
+$$(".legend button").forEach(btn=>btn.onclick=()=>{
+  const cat=btn.dataset.cat, cards=$$("#timeline .card."+cat), list=days[current].filter(s=>s[2]===cat);
+  if(!cards.length){toast("No "+catNames[cat]+" on this day");return}
+  let idx;
+  if(lastJump.cat===cat) idx=(lastJump.idx+1)%cards.length;
+  else{const n=new Date(),nm=n.getHours()*60+n.getMinutes();idx=isTodayTab()?list.findIndex(s=>toMin(s[1])>nm):0;if(idx<0)idx=0}
+  lastJump={cat,idx};
+  const card=cards[idx]; card.scrollIntoView({behavior:"smooth",block:"center"});
+  card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+  $$(".legend button").forEach(b=>b.classList.toggle("picked",b===btn));
+  toast(`${btn.textContent.split(" ")[0]} ${fmt(list[idx][0])} · ${list[idx][5]} (${idx+1} of ${cards.length})`);
+});
+$("#resetBtn").onclick=()=>{if(!me())return;if(!confirm("Clear all of today's stars for "+me().name+"?"))return;const all=starsOf();delete all[dkey(new Date())];setStars(all);applyProfile()};
+
+/* ================= panels ================= */
+function fillPanels(){
+  const w=weekIndex(), f=FRUITS[dayOfYear()%9];
+  $("#verse").textContent="“"+vText(w)+"”";
+  $("#verseRef").textContent=vRef(w)+" · Week "+(w+1)+" · new verse every Sunday";
+  $("#fruit").textContent=f[0]+" "+f[1].toUpperCase();
+  $("#fruitTip").textContent="Today's challenge: "+f[2];
+}
+
+/* ================= audio ================= */
+let AC=null;
+function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}
+function blip(f0,f1,dur,type="sine",vol=.25,when=0){const c=ac(),t=c.currentTime+when,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05)}
+function sfx(n){try{
+  if(n==="pop"){blip(500,1400,.12,"square",.12);blip(900,300,.15,"triangle",.15)}
+  else if(n==="boop"){blip(320,140,.25,"sine",.25)}
+  else if(n==="ding"){blip(880,880,.35,"triangle",.2);blip(1320,1320,.45,"sine",.12,.08)}
+  else if(n==="win"){[523,659,784,1047].forEach((f,i)=>blip(f,f,.3,"triangle",.2,i*.12))}
+  else if(n==="splash"){for(let i=0;i<6;i++)blip(1200+Math.random()*800,300,.1,"sine",.06,i*.06)}
+}catch(e){}}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+
+/* Public-domain melodies: [midi note, beats] */
+const TUNES=[
+ {name:"Twinkle Twinkle",n:[[60,1],[60,1],[67,1],[67,1],[69,1],[69,1],[67,2],[65,1],[65,1],[64,1],[64,1],[62,1],[62,1],[60,2],[67,1],[67,1],[65,1],[65,1],[64,1],[64,1],[62,2],[67,1],[67,1],[65,1],[65,1],[64,1],[64,1],[62,2]]},
+ {name:"Mary Had a Little Lamb",n:[[64,1],[62,1],[60,1],[62,1],[64,1],[64,1],[64,2],[62,1],[62,1],[62,2],[64,1],[67,1],[67,2],[64,1],[62,1],[60,1],[62,1],[64,1],[64,1],[64,1],[64,1],[62,1],[62,1],[64,1],[62,1],[60,2]]},
+ {name:"Frère Jacques",n:[[60,1],[62,1],[64,1],[60,1],[60,1],[62,1],[64,1],[60,1],[64,1],[65,1],[67,2],[64,1],[65,1],[67,2],[67,.5],[69,.5],[67,.5],[65,.5],[64,1],[60,1],[67,.5],[69,.5],[67,.5],[65,.5],[64,1],[60,1],[60,1],[55,1],[60,2]]},
+ {name:"Ode to Joy",n:[[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[64,1.5],[62,.5],[62,2],[64,1],[64,1],[65,1],[67,1],[67,1],[65,1],[64,1],[62,1],[60,1],[60,1],[62,1],[64,1],[62,1.5],[60,.5],[60,2]]},
+ {name:"London Bridge",n:[[67,1.5],[69,.5],[67,1],[65,1],[64,1],[65,1],[67,2],[62,1],[64,1],[65,2],[64,1],[65,1],[67,2],[67,1.5],[69,.5],[67,1],[65,1],[64,1],[65,1],[67,2],[62,2],[67,2],[64,1],[60,2]]},
+ {name:"Row Your Boat",n:[[60,1.5],[60,1.5],[60,1],[62,.5],[64,1.5],[64,1],[62,.5],[64,1],[65,.5],[67,3],[72,.5],[72,.5],[72,.5],[67,.5],[67,.5],[67,.5],[64,.5],[64,.5],[64,.5],[60,.5],[60,.5],[60,.5],[67,1],[65,.5],[64,1],[62,.5],[60,3]]}
+];
+const CHORUS="Hide God's Word inside my heart, every day a brand new start! I will learn it, I will say, I will live it every day!";
+const FRUIT_SONG=[["🍎 Verse 1","Love and joy and peace inside, patience when I want to cry, kindness, goodness, faithful too, gentle words in all I do!"],
+  ["💛 Chorus","Self-control will help me grow, fruit of the Spirit, now I know! When I stay close to Jesus every day, His sweet fruit will show the way!"],
+  ["🍇 Verse 2","Like a branch upon the vine, Jesus helps my fruit to shine. Love and joy and peace for you, kindness, goodness, faithful too!"]];
+const GARDEN_SONG=[["🌱 Verse 1","Plant a little seed of faith, water it with prayer, sunshine from God's holy Word, growing everywhere!"],
+  ["🌻 Chorus","Grow, grow, grow in the Lord, a little more each day! Every star and every flower, I'm growing all the way!"],
+  ["🌷 Verse 2","Reading, praying, being kind, helping when I can, Jesus makes my garden bloom, just like He has planned!"]];
+
+/* Build song "sections": [{title, words:[{w,blank,ref}]}] */
+function verseSong(i){
+  const words=vText(i).split(/\s+/).filter(Boolean), ref=vRef(i);
+  const mk=(blankEvery)=>[...words.map((w,k)=>({w,blank:blankEvery&&k%2===1})),...ref.split(" ").map(w=>({w,ref:true}))];
+  return [{title:"🎵 Sing the verse",words:mk(false)},{title:"💛 Chorus",words:CHORUS.split(" ").map(w=>({w}))},{title:"🌟 Now you sing it! Fill in the missing words",words:mk(true)}];
+}
+const textSong=arr=>arr.map(([t,s])=>({title:t,words:s.split(" ").map(w=>({w}))}));
+
+/* ---- Sing-along video player ---- */
+function singAlong(box,sections,tuneIdx,opts={}){
+  const buddy=opts.buddy||"🐑";
+  box.innerHTML=`<div class="video">
+      <div class="v-cloud" style="top:20%;animation-duration:40s">☁️</div><div class="v-cloud" style="top:38%;animation-duration:55s;animation-delay:-20s">☁️</div>
+      <div class="v-sun">🌞</div><div class="hills"></div>
+      <div class="singer">${me()?.avatar||"🧒"}</div><div class="buddy">${buddy}</div>
+      <div class="lyrics"></div></div>
+    <div class="controls">
+      <button class="btn orange" data-play>▶ Play song</button>
+      <select data-tune>${TUNES.map((t,k)=>`<option value="${k}" ${k===tuneIdx?"selected":""}>🎼 Tune: ${t.name}</option>`).join("")}</select>
+      <select data-speed><option value="84">🐢 Slow</option><option value="100" selected>🙂 Normal</option><option value="120">🐇 Fast</option></select>
+      ${opts.speak?'<button class="btn ghost" data-say>🔊 Hear the verse</button>':""}
+    </div>`;
+  const vid=box.querySelector(".video"), ly=box.querySelector(".lyrics"), singer=box.querySelector(".singer");
+  const spans=[];
+  ly.innerHTML=sections.map((s,si)=>`<div class="sec">${s.title}</div><div class="line">${s.words.map((w,wi)=>`<span class="w${w.blank?" blank":""}" data-s="${si}" data-i="${wi}">${esc(w.w)}</span>`).join(" ")}</div>`).join("");
+  ly.querySelectorAll(".w").forEach(s=>spans.push(s));
+  let master=null, timer=null, playing=false, times=[];
+  function stop(){playing=false;cancelAnimationFrame(timer);if(master){try{master.gain.setTargetAtTime(0,ac().currentTime,.05);const m=master;setTimeout(()=>m.disconnect(),300)}catch(e){}master=null}
+    box.querySelector("[data-play]").textContent="▶ Play song"}
+  function play(){
+    hush(); const c=ac(); stop(); playing=true; box.querySelector("[data-play]").textContent="⏹ Stop";
+    spans.forEach(s=>s.classList.remove("sung","on")); vid.querySelector(".rainbow")?.remove(); ly.scrollTop=0;
+    master=c.createGain(); master.gain.value=.9; master.connect(c.destination);
+    const tune=TUNES[+box.querySelector("[data-tune]").value].n, beat=60/+box.querySelector("[data-speed]").value;
+    let t=c.currentTime+.4; times=[]; let k=0;
+    sections.forEach(sec=>{
+      let ni=0;
+      sec.words.forEach(w=>{
+        const [m,b]=tune[ni%tune.length]; ni++;
+        const end=/[.,;:!?]$/.test(w.w)?Math.max(b,1.5):b, dur=end*beat;
+        note(c,master,mtof(m),t,dur*.92); times.push([t,t+dur,spans[k++]]); t+=dur;
+      });
+      t+=beat*1.5;
+    });
+    // gentle beat
+    for(let bt=c.currentTime+.4;bt<t;bt+=beat){kick(c,master,bt)}
+    const endT=t;
+    (function tick(){ if(!playing)return; const now=ac().currentTime;
+      for(const [a,b,sp] of times){ const on=now>=a&&now<b; if(on&&!sp.classList.contains("on")){sp.classList.add("on");hop();const top=sp.offsetTop-ly.clientHeight/2;ly.scrollTop=Math.max(0,top)}
+        if(!on)sp.classList.remove("on"); if(now>=b)sp.classList.add("sung") }
+      if(now>endT){playing=false;box.querySelector("[data-play]").textContent="🔁 Sing again";const r=document.createElement("div");r.className="rainbow";r.textContent="🌈";vid.appendChild(r);sfx("win");return}
+      timer=requestAnimationFrame(tick)})();
+  }
+  function hop(){singer.classList.add("hop");setTimeout(()=>singer.classList.remove("hop"),120);
+    if(Math.random()<.5){const n=document.createElement("div");n.className="note";n.textContent=["🎵","🎶","💛","✨"][Math.floor(Math.random()*4)];n.style.left=(8+Math.random()*80)+"%";n.style.bottom="90px";vid.appendChild(n);setTimeout(()=>n.remove(),2000)}}
+  box.querySelector("[data-play]").onclick=()=>playing?stop():play();
+  box.querySelector("[data-say]")?.addEventListener("click",()=>{stop();say(opts.speak)});
+  return ()=>{stop();hush()};
+}
+function note(c,dest,f,t,d){
+  const g=c.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.22,t+.03); g.gain.setTargetAtTime(.14,t+.05,.1); g.gain.setTargetAtTime(0,t+d-.04,.03); g.connect(dest);
+  const o1=c.createOscillator(); o1.type="triangle"; o1.frequency.value=f; o1.connect(g);
+  const o2=c.createOscillator(); o2.type="sine"; o2.frequency.value=f*2; const g2=c.createGain(); g2.gain.value=.25; o2.connect(g2).connect(g);
+  [o1,o2].forEach(o=>{o.start(t);o.stop(t+d+.2)});
+}
+function kick(c,dest,t){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(50,t+.12);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g).connect(dest);o.start(t);o.stop(t+.2)}
+
+/* ================= 3D engine ================= */
+let THREE=null;
+async function loadThree(){
+  if(THREE) return THREE;
+  try{THREE=await import("./three.module.min.js")}catch(e){THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js")}
+  return THREE;
+}
+async function makeStage(box){
+  box.innerHTML='<div class="stage"><div class="loading">Loading 3D… ✨</div></div>';
+  const st=box.querySelector(".stage");
+  let T; try{T=await loadThree()}catch(e){st.querySelector(".loading").textContent="3D needs the internet the first time 🌐";return null}
+  st.querySelector(".loading").remove();
+  const r=new T.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  st.appendChild(r.domElement);
+  const scene=new T.Scene(), cam=new T.PerspectiveCamera(50,1,.1,200);
+  scene.add(new T.HemisphereLight(0xffffff,0xc9b8ef,1.7)); const dl=new T.DirectionalLight(0xffffff,1.8); dl.position.set(5,10,8); scene.add(dl);
+  const frames=[], resizes=[]; let alive=true, raf;
+  const size=()=>{const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();resizes.forEach(f=>f())};
+  const ro=new ResizeObserver(size); ro.observe(st); size();
+  const clock=new T.Clock();
+  (function loop(){if(!alive)return;raf=requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;frames.forEach(f=>f(dt,t));r.render(scene,cam)})();
+  const ray=new T.Raycaster(); ray.camera=cam;
+  const ndc=e=>{const b=r.domElement.getBoundingClientRect();return new T.Vector2(((e.clientX-b.left)/b.width)*2-1,-((e.clientY-b.top)/b.height)*2+1)};
+  return {T,r,scene,cam,st,ray,ndc,onFrame:f=>frames.push(f),onResize:f=>{resizes.push(f);f()},
+    hud(html){const d=document.createElement("div");d.className="hud";d.innerHTML=html;st.appendChild(d);return d},
+    dispose(){alive=false;cancelAnimationFrame(raf);ro.disconnect();scene.traverse(o=>{o.geometry?.dispose();const m=o.material;if(m){(Array.isArray(m)?m:[m]).forEach(x=>{x.map?.dispose();x.dispose()})}});r.dispose();r.forceContextLoss?.()}};
+}
+function labelTexture(T,text,{bg="#ffffff",fg="#3a2e5c",border="#9b72cf",w=512,h=256,font=96}={}){
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+  x.fillStyle=bg;x.strokeStyle=border;x.lineWidth=14;const rr=60;
+  x.beginPath();x.moveTo(rr+8,8);x.arcTo(w-8,8,w-8,h-8,rr);x.arcTo(w-8,h-8,8,h-8,rr);x.arcTo(8,h-8,8,8,rr);x.arcTo(8,8,w-8,8,rr);x.closePath();x.fill();x.stroke();
+  let f=font;x.textAlign="center";x.textBaseline="middle";x.fillStyle=fg;
+  do{x.font=`700 ${f}px Fredoka, "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;f-=4}while(x.measureText(text).width>w-50&&f>28);
+  x.fillText(text,w/2,h/2+4);
+  const tex=new T.CanvasTexture(c); tex.colorSpace=T.SRGBColorSpace; tex.anisotropy=4; return tex;
+}
+function winBox(st,emoji,title,msg,buttons){
+  const d=document.createElement("div");d.className="win";
+  d.innerHTML=`<div class="box"><div class="em">${emoji}</div><h3>${title}</h3><p>${msg}</p><div class="actions" style="margin:0"></div></div>`;
+  buttons.forEach(([label,cls,fn])=>{const b=document.createElement("button");b.className="btn "+cls;b.textContent=label;b.onclick=()=>{d.remove();fn()};d.querySelector(".actions").appendChild(b)});
+  st.appendChild(d); sfx("win"); rain(30);
+}
+
+/* ---------- Game 1: Verse Balloon Pop 3D ---------- */
+async function balloonGame(box,vi,onSing){
+  const S=await makeStage(box); if(!S) return;
+  const {T,scene,cam,ray,ndc,st}=S;
+  cam.position.set(0,0,13); cam.lookAt(0,0,0);
+  const words=vText(vi).split(/\s+/).filter(Boolean);
+  const size=Math.max(1,Math.ceil(words.length/9)); const chunks=[];
+  for(let i=0;i<words.length;i+=size) chunks.push(words.slice(i,i+size).join(" "));
+  chunks.push(vRef(vi));
+  let hints=true, next=0, groups=[], parts=[];
+  const hud=S.hud(`<div class="pill">🎈 Pop the balloons in the right order!</div><div class="pill sentence"></div>`);
+  const bottom=document.createElement("div");bottom.className="hud-bottom";
+  bottom.innerHTML=`<button class="btn small ghost" data-hint>💡 Hints: on</button><button class="btn small ghost" data-hear>🔊 Hear it</button><button class="btn small ghost" data-restart>🔄 Restart</button>`;
+  st.appendChild(bottom);
+  const cols=[0xff6b6b,0xffb703,0x2ec4b6,0x4d96ff,0x9b72cf,0xef5da8,0x43aa8b,0xff9f1c];
+  const sentence=()=>{hud.querySelector(".sentence").innerHTML=chunks.map((c,i)=>i<next?`<span class="got">${esc(c)}</span>`:hints?`<span class="todo">${esc(c)}</span>`:`<span class="todo">${"_".repeat(Math.min(8,c.length))}</span>`).join(" ")};
+  function build(){
+    groups.forEach(g=>scene.remove(g)); groups=[]; next=0;
+    const order=chunks.map((_,i)=>i).sort(()=>Math.random()-.5);
+    order.forEach((ci,k)=>{
+      const g=new T.Group(); g.userData={ci,phase:Math.random()*6.28,k};
+      const color=cols[ci%cols.length];
+      const b=new T.Mesh(new T.SphereGeometry(1,32,24),new T.MeshStandardMaterial({color,roughness:.25,metalness:.05}));
+      b.scale.set(1,1.18,1); b.position.y=.5; g.add(b);
+      const shine=new T.Mesh(new T.SphereGeometry(.22,16,12),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7}));shine.position.set(-.38,.95,.75);g.add(shine);
+      const knot=new T.Mesh(new T.ConeGeometry(.16,.25,12),new T.MeshStandardMaterial({color}));knot.position.y=-.72;knot.rotation.x=Math.PI;g.add(knot);
+      const str=new T.Mesh(new T.CylinderGeometry(.02,.02,1.6,6),new T.MeshBasicMaterial({color:0x8a7fb0}));str.position.y=-1.6;g.add(str);
+      const lab=new T.Sprite(new T.SpriteMaterial({map:labelTexture(T,chunks[ci],{border:"#"+color.toString(16).padStart(6,"0")}),depthTest:false}));
+      lab.scale.set(2.7,1.35,1); lab.position.set(0,.35,1.2); lab.renderOrder=2; g.add(lab);
+      scene.add(g); groups.push(g);
+    });
+    layout(); sentence();
+  }
+  function layout(){
+    const n=groups.length, a=cam.aspect||1.5, H=2*Math.tan(T.MathUtils.degToRad(25))*13, W=H*a;
+    const cols_=Math.max(2,Math.min(5,Math.round(Math.sqrt(n*a*.9)))), rows=Math.ceil(n/cols_);
+    const usableH=H*.62, usableW=W*.92, cw=usableW/cols_, ch=usableH/rows, sc=Math.min(1,cw/2.9,ch/2.9);
+    groups.forEach((g,i)=>{const k=g.userData.k,c=k%cols_,r=Math.floor(k/cols_);
+      g.userData.base=new T.Vector3(-usableW/2+cw*(c+.5)+(Math.random()-.5)*cw*.15,usableH/2-ch*(r+.5)-H*.12,(Math.random()-.5)*1.2);
+      g.position.copy(g.userData.base); g.scale.setScalar(sc); g.userData.sc=sc});
+  }
+  S.onResize(()=>groups.length&&layout());
+  S.onFrame((dt,t)=>{
+    groups.forEach(g=>{const u=g.userData; if(u.popT!=null){const p=(t-u.popT)/.18;g.scale.setScalar(u.sc*(1+p*.8));if(p>=1){scene.remove(g);u.gone=true}return}
+      g.position.y=u.base.y+Math.sin(t*1.3+u.phase)*.18; g.rotation.z=Math.sin(t*.9+u.phase)*.06;
+      if(u.shakeT!=null){const p=t-u.shakeT; if(p<.45) g.position.x=u.base.x+Math.sin(p*60)*.15*(1-p/.45); else {g.position.x=u.base.x;u.shakeT=null}}});
+    groups=groups.filter(g=>!g.userData.gone);
+    parts.forEach(p=>{p.v.y-=9*dt;p.m.position.addScaledVector(p.v,dt);p.life-=dt;p.m.scale.setScalar(Math.max(.01,p.life*1.4))});
+    parts=parts.filter(p=>{if(p.life<=0){scene.remove(p.m);return false}return true});
+    S._t=t;
+  });
+  S.r.domElement.addEventListener("pointerdown",e=>{
+    ray.setFromCamera(ndc(e),cam);
+    const hit=ray.intersectObjects(groups,true)[0]; if(!hit) return;
+    let g=hit.object; while(g&&!groups.includes(g)) g=g.parent; if(!g||g.userData.popT!=null) return;
+    if(g.userData.ci===next){
+      g.userData.popT=S._t; sfx("pop"); say(chunks[next],1);
+      const col=g.children[0].material.color;
+      for(let i=0;i<16;i++){const m=new T.Mesh(new T.SphereGeometry(.12,8,6),new T.MeshBasicMaterial({color:i%3?col:new T.Color(0xffd23f)}));m.position.copy(g.position);scene.add(m);parts.push({m,v:new T.Vector3((Math.random()-.5)*8,Math.random()*7,(Math.random()-.5)*4),life:.9})}
+      next++; sentence();
+      if(next===chunks.length) setTimeout(()=>winBox(st,"🏆","You learned the verse!",`“${esc(vText(vi))}” – ${vRef(vi)}`,[
+        ["🔁 Play again","green",()=>{build()}],
+        [hints?"🙈 Try with no hints":"💡 Hints on","purple",()=>{hints=!hints;bottom.querySelector("[data-hint]").textContent="💡 Hints: "+(hints?"on":"off");build()}],
+        ["🎵 Sing it","orange",()=>onSing&&onSing()]]),450);
+    }else{g.userData.shakeT=S._t;sfx("boop");toast("Oops! Try another balloon 🎈")}
+  });
+  bottom.querySelector("[data-hint]").onclick=()=>{hints=!hints;bottom.querySelector("[data-hint]").textContent="💡 Hints: "+(hints?"on":"off");sentence()};
+  bottom.querySelector("[data-hear]").onclick=()=>say(vText(vi)+". "+vRef(vi));
+  bottom.querySelector("[data-restart]").onclick=build;
+  build();
+  return ()=>{hush();S.dispose()};
+}
+
+/* ---------- Game 2: Fruit Catch 3D ---------- */
+async function fruitGame(box){
+  const S=await makeStage(box); if(!S) return;
+  const {T,scene,cam,st}=S; const GOAL=15;
+  cam.position.set(0,3.2,12); cam.lookAt(0,2.6,0);
+  const ground=new T.Mesh(new T.CylinderGeometry(14,14,.4,48),new T.MeshStandardMaterial({color:0x7ed957}));ground.position.y=-1;scene.add(ground);
+  for(let i=0;i<10;i++){const tr=new T.Group();const tk=new T.Mesh(new T.CylinderGeometry(.18,.25,1.4,8),new T.MeshStandardMaterial({color:0x8d5a3b}));tk.position.y=.7;tr.add(tk);
+    const lf=new T.Mesh(new T.SphereGeometry(.9,16,12),new T.MeshStandardMaterial({color:0x43aa8b}));lf.position.y=1.8;tr.add(lf);const a=i/10*Math.PI*2;tr.position.set(Math.cos(a)*11,-.8,Math.sin(a)*6-7);scene.add(tr)}
+  const basket=new T.Group();
+  const bm=new T.MeshStandardMaterial({color:0xc68642,side:T.DoubleSide});
+  const bowl=new T.Mesh(new T.CylinderGeometry(1.3,.95,1,24,1,true),bm);basket.add(bowl);
+  const bot=new T.Mesh(new T.CircleGeometry(.95,24),bm);bot.rotation.x=-Math.PI/2;bot.position.y=-.5;basket.add(bot);
+  const rim=new T.Mesh(new T.TorusGeometry(1.3,.1,10,32),new T.MeshStandardMaterial({color:0x8d5a3b}));rim.rotation.x=Math.PI/2;rim.position.y=.5;basket.add(rim);
+  const hd=new T.Mesh(new T.TorusGeometry(1.2,.07,8,32,Math.PI),new T.MeshStandardMaterial({color:0x8d5a3b}));hd.position.y=.5;basket.add(hd);
+  basket.position.y=0;scene.add(basket);
+  let items=[], score=0, spawnT=0, targetX=0, xr=4.5, over=false, fx=[];
+  const hud=S.hud(`<div class="pill">🧺 Catch the Fruit of the Spirit! Dodge the grumpy clouds 😠</div><div class="pill sentence" style="font-size:20px"></div>`);
+  const upd=()=>hud.querySelector(".sentence").innerHTML=`🍎 ${score} / ${GOAL}`;upd();
+  S.onResize(()=>{const H=2*Math.tan(T.MathUtils.degToRad(25))*12;xr=Math.max(2.2,Math.min(6,H*cam.aspect/2-1.4))});
+  const move=e=>{const b=S.r.domElement.getBoundingClientRect();targetX=((e.clientX-b.left)/b.width-.5)*2*xr*1.15};
+  S.r.domElement.addEventListener("pointermove",move); S.r.domElement.addEventListener("pointerdown",move);
+  const key=e=>{if(e.key==="ArrowLeft")targetX-=1.4;if(e.key==="ArrowRight")targetX+=1.4};window.addEventListener("keydown",key);
+  function spawn(){
+    const good=Math.random()<.72; let g=new T.Group(), label, mesh;
+    if(good){const f=FRUITS[Math.floor(Math.random()*9)];mesh=new T.Mesh(new T.SphereGeometry(.5,24,16),new T.MeshStandardMaterial({color:f[4],roughness:.35}));
+      const leaf=new T.Mesh(new T.ConeGeometry(.12,.35,8),new T.MeshStandardMaterial({color:0x2a9d3e}));leaf.position.y=.55;mesh.add(leaf);label=f[3]+" "+f[1]}
+    else{const o=OOPS[Math.floor(Math.random()*OOPS.length)];mesh=new T.Group();[[-.35,0],[.35,0],[0,.25]].forEach(([x,y])=>{const s=new T.Mesh(new T.SphereGeometry(.42,16,12),new T.MeshStandardMaterial({color:0x7d7a8c}));s.position.set(x,y,0);mesh.add(s)});label=o[0]+" "+o[1]}
+    g.add(mesh);
+    const sp=new T.Sprite(new T.SpriteMaterial({map:labelTexture(T,label,{border:good?"#2ec4b6":"#7d7a8c",font:84}),depthTest:false}));sp.scale.set(2.4,1.2,1);sp.position.y=1.15;sp.renderOrder=2;g.add(sp);
+    g.position.set((Math.random()*2-1)*xr,9,0);g.userData={good,label,spin:Math.random()*2+1,mesh};scene.add(g);items.push(g);
+  }
+  S.onFrame((dt,t)=>{
+    if(over) return;
+    targetX=Math.max(-xr,Math.min(xr,targetX)); basket.position.x+=(targetX-basket.position.x)*Math.min(1,dt*12);
+    spawnT-=dt; if(spawnT<=0){spawn();spawnT=Math.max(.55,1.05-score*.025)}
+    const sp=2.2+score*.09;
+    items.forEach(g=>{g.position.y-=sp*dt;g.userData.mesh.rotation.y+=g.userData.spin*dt;
+      if(!g.userData.done&&g.position.y<.9&&g.position.y>-.2&&Math.abs(g.position.x-basket.position.x)<1.25){
+        g.userData.done=true;scene.remove(g);
+        if(g.userData.good){score++;sfx("pop");say(g.userData.label.split(" ").slice(1).join(" "),1.1)}else{score=Math.max(0,score-1);sfx("boop");toast("Oops! "+g.userData.label+" isn't Spirit fruit")}
+        upd();const f=new T.Sprite(new T.SpriteMaterial({map:labelTexture(T,g.userData.good?"+1 ⭐":"−1",{border:g.userData.good?"#ffb703":"#7d7a8c",font:110}),transparent:true,depthTest:false}));
+        f.scale.set(1.6,.8,1);f.position.set(basket.position.x,1.8,0);scene.add(f);fx.push({s:f,life:.8});
+        if(score>=GOAL){over=true;setTimeout(()=>winBox(st,"🧺","Basket full of good fruit!","“But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith” – Galatians 5:22",[["🔁 Play again","green",()=>{items.forEach(g=>scene.remove(g));items=[];score=0;upd();over=false}]]),300)}
+      }
+      if(g.position.y<-2){scene.remove(g);g.userData.done=true}});
+    items=items.filter(g=>!g.userData.done);
+    fx.forEach(f=>{f.life-=dt;f.s.position.y+=dt*1.5;f.s.material.opacity=Math.max(0,f.life/.8)});
+    fx=fx.filter(f=>{if(f.life<=0){scene.remove(f.s);return false}return true});
+  });
+  return ()=>{window.removeEventListener("keydown",key);hush();S.dispose()};
+}
+
+/* ---------- Game 3: My Faith Garden 3D ---------- */
+async function gardenGame(box){
+  const S=await makeStage(box); if(!S) return;
+  const {T,scene,cam,st,ray,ndc}=S;
+  cam.position.set(0,7.5,13.5); cam.lookAt(0,.6,0);
+  const now=new Date(), all=starsOf(), ym=now.getFullYear()+"-"+pad(now.getMonth()+1);
+  let month=0, year=0; for(const k in all){if(k.startsWith(ym))month+=all[k].length;if(k.startsWith(String(now.getFullYear())))year+=all[k].length}
+  const G=new T.Group(); scene.add(G);
+  const ground=new T.Mesh(new T.CylinderGeometry(7.2,7.6,.6,64),new T.MeshStandardMaterial({color:0x7ed957}));ground.position.y=-.3;G.add(ground);
+  const soil=new T.Mesh(new T.CylinderGeometry(7.6,7.2,.8,64),new T.MeshStandardMaterial({color:0x9c6b43}));soil.position.y=-.95;G.add(soil);
+  // tree of the year
+  const tree=new T.Group();const ts=.7+Math.min(year/250,1.3);
+  const trunk=new T.Mesh(new T.CylinderGeometry(.25,.4,2.2,10),new T.MeshStandardMaterial({color:0x8d5a3b}));trunk.position.y=1.1;tree.add(trunk);
+  [[0,2.6,0,1.1],[-.7,2.2,.2,.8],[.7,2.2,-.1,.8],[0,3.3,0,.75]].forEach(([x,y,z,r])=>{const l=new T.Mesh(new T.SphereGeometry(r,18,14),new T.MeshStandardMaterial({color:0x43aa8b}));l.position.set(x,y,z);tree.add(l)});
+  tree.scale.setScalar(ts);G.add(tree);
+  const pcols=[0xff6b6b,0xffb703,0xef5da8,0x9b72cf,0x4d96ff,0xff9f1c,0xffffff];
+  const flowers=[]; const n=Math.min(month,150);
+  for(let i=0;i<n;i++){
+    const f=new T.Group(), r=1.9+4.8*Math.sqrt((i+1)/Math.max(n,40)), a=i*2.39996;
+    const h=.6+Math.random()*.5;
+    const stem=new T.Mesh(new T.CylinderGeometry(.04,.05,h,6),new T.MeshStandardMaterial({color:0x2a9d3e}));stem.position.y=h/2;f.add(stem);
+    const head=new T.Group();head.position.y=h;f.add(head);
+    const c=pcols[i%pcols.length];
+    for(let p=0;p<6;p++){const pt=new T.Mesh(new T.SphereGeometry(.14,10,8),new T.MeshStandardMaterial({color:c}));const pa=p/6*Math.PI*2;pt.position.set(Math.cos(pa)*.17,0,Math.sin(pa)*.17);pt.scale.set(1,.5,1);head.add(pt)}
+    const ctr=new T.Mesh(new T.SphereGeometry(.1,10,8),new T.MeshStandardMaterial({color:0xffd23f}));head.add(ctr);
+    f.position.set(Math.cos(a)*r,0,Math.sin(a)*r);f.scale.setScalar(0.001);f.userData={delay:.3+i*.04,ph:Math.random()*6};G.add(f);flowers.push(f);
+  }
+  const sun=new T.Mesh(new T.SphereGeometry(1.1,24,16),new T.MeshBasicMaterial({color:0xffd23f}));sun.position.set(-8,8,-8);scene.add(sun);
+  const clouds=[];for(let i=0;i<3;i++){const c=new T.Group();[[-.6,0],[0,.3],[.6,0],[0,-.1]].forEach(([x,y])=>{const s=new T.Mesh(new T.SphereGeometry(.7,14,10),new T.MeshStandardMaterial({color:0xffffff}));s.position.set(x,y,0);c.add(s)});c.position.set(-12+i*8,7+i*.6,-6-i);scene.add(c);clouds.push(c)}
+  const bfTex=labelTexture(T,"🦋",{bg:"rgba(0,0,0,0)",border:"rgba(0,0,0,0)",font:200,w:256,h:256});
+  const bflies=[0,1].map(i=>{const s=new T.Sprite(new T.SpriteMaterial({map:bfTex,transparent:true}));s.scale.set(.9,.9,1);scene.add(s);return s});
+  const hud=S.hud(`<div class="pill">🌻 <b>${month}</b> flowers = ${month} stars this month · 🌳 your tree grows with ${year} stars this year</div>
+    ${month===0?'<div class="pill">Tap ⭐ on your timetable tasks to plant flowers here!</div>':""}`);
+  const bottom=document.createElement("div");bottom.className="hud-bottom";
+  bottom.innerHTML=`<button class="btn small green" data-water>💧 Water my garden</button><span class="pill" style="background:rgba(255,255,255,.9);border-radius:99px;padding:7px 12px;font-weight:800">👆 Drag to spin</span>`;st.appendChild(bottom);
+  let drops=[], wiggleT=-9, drag=null, spinV=.15;
+  bottom.querySelector("[data-water]").onclick=()=>{sfx("splash");wiggleT=S._t;
+    for(let i=0;i<120;i++){const d=new T.Mesh(new T.SphereGeometry(.06,6,4),new T.MeshBasicMaterial({color:0x4d96ff}));const a=Math.random()*6.28,r=Math.random()*6.5;d.position.set(Math.cos(a)*r,6+Math.random()*4,Math.sin(a)*r);scene.add(d);drops.push(d)}
+    toast("💧 Your flowers love it! Prayer is like water for faith 🌱")};
+  const el=S.r.domElement;
+  el.addEventListener("pointerdown",e=>{drag={x:e.clientX,moved:0};el.setPointerCapture(e.pointerId)});
+  el.addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.x=e.clientX;drag.moved+=Math.abs(dx);G.rotation.y+=dx*.01;spinV=dx*.6});
+  el.addEventListener("pointerup",e=>{if(drag&&drag.moved<6){ray.setFromCamera(ndc(e),cam);const h=ray.intersectObjects(flowers,true)[0];if(h){let f=h.object;while(f&&!flowers.includes(f))f=f.parent;if(f){f.userData.spinT=S._t;sfx("ding")}}}drag=null});
+  S.onFrame((dt,t)=>{
+    S._t=t; if(!drag){G.rotation.y+=spinV*dt;spinV+=(.15-spinV)*dt*.8}
+    flowers.forEach(f=>{const u=f.userData,g=Math.min(1,Math.max(0,(t-u.delay)/.5));const s=g<1?g*(1+Math.sin(g*Math.PI)*.4):1;
+      const w=t-wiggleT<2.5?Math.sin(t*14+u.ph)*.25*(1-(t-wiggleT)/2.5):0;f.scale.setScalar(Math.max(.001,s)*1.7*(1+Math.max(0,w)));f.rotation.z=Math.sin(t*1.5+u.ph)*.08+w*.3;
+      if(u.spinT!=null){const p=t-u.spinT;if(p<1)f.rotation.y=p*Math.PI*4;else u.spinT=null}});
+    tree.rotation.z=Math.sin(t*.8)*.02;
+    clouds.forEach((c,i)=>{c.position.x+=dt*(.4+i*.15);if(c.position.x>14)c.position.x=-14});
+    bflies.forEach((b,i)=>{const a=t*(.6+i*.3)+i*3;b.position.set(Math.cos(a)*(4+i),2.2+Math.sin(t*2+i)*.6,Math.sin(a)*(3+i))});
+    drops.forEach(d=>d.position.y-=dt*9);drops=drops.filter(d=>{if(d.position.y<0){scene.remove(d);return false}return true});
+  });
+  return ()=>S.dispose();
+}
+
+/* ================= stars stats ================= */
+function statsView(box){
+  let view="month", cur=new Date();
+  const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function draw(){
+    const all=starsOf(), y=cur.getFullYear(), m=cur.getMonth();
+    const sumPrefix=p=>{let n=0;for(const k in all)if(k.startsWith(p))n+=all[k].length;return n};
+    const ym=y+"-"+pad(m+1), mTot=sumPrefix(ym), yTot=sumPrefix(y+""), allTot=totalOf(all);
+    let bestDay=0;for(const k in all)if(k.startsWith(ym))bestDay=Math.max(bestDay,all[k].length);
+    let body="";
+    if(view==="month"){
+      const first=new Date(y,m,1).getDay(), dim=new Date(y,m+1,0).getDate(), tk=dkey(new Date());
+      body=`<div class="cal">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="dh">${d}</div>`).join("")}${"<div></div>".repeat(first)}
+        ${Array.from({length:dim},(_,i)=>{const k=ym+"-"+pad(i+1),n=(all[k]||[]).length;return `<div class="d${n?" has":""}${k===tk?" today":""}">${i+1}<b>${n?"⭐"+n:"·"}</b></div>`}).join("")}</div>`;
+    }else{
+      const vals=MN.map((_,i)=>sumPrefix(y+"-"+pad(i+1))), mx=Math.max(1,...vals);
+      body=`<div class="yr">${vals.map((v,i)=>`<div class="col"><div class="n">${v}</div><div class="b" style="height:${v/mx*100}%"></div><div class="m">${MN[i].slice(0,3)}</div></div>`).join("")}</div>`;
+    }
+    box.innerHTML=`<div class="hubtabs"><button data-v="month" class="${view==="month"?"on":""}">📅 This month</button><button data-v="year" class="${view==="year"?"on":""}">📆 This year</button></div>
+      <div class="bigstat"><div><b>⭐ ${view==="month"?mTot:yTot}</b>${view==="month"?"stars in "+MN[m]:"stars in "+y}</div>
+        <div><b>${view==="month"?"🏅 "+bestDay:"🌳 "+allTot}</b>${view==="month"?"best day":"stars all-time"}</div>
+        <div><b>${me()?.avatar||"🙂"}</b>${esc(me()?.name||"")}</div></div>
+      <div class="stat-top"><div class="stat-nav"><button data-p>◀</button><span>${view==="month"?MN[m]+" "+y:y}</span><button data-n>▶</button></div></div>${body}`;
+    box.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});
+    box.querySelector("[data-p]").onclick=()=>{cur=view==="month"?new Date(y,m-1,1):new Date(y-1,m,1);draw()};
+    box.querySelector("[data-n]").onclick=()=>{cur=view==="month"?new Date(y,m+1,1):new Date(y+1,m,1);draw()};
+  }
+  draw();
+}
+
+/* ================= verse library ================= */
+function verseLibrary(box,onPractice){
+  const w=weekIndex();
+  const draw=()=>{
+    box.innerHTML=`<p style="margin:0 0 10px;font-weight:800;color:var(--soft)">A new verse every Sunday – 52 for the whole year. Tap 🎈 to practise any verse. Parents: tap ✏️ to type the wording from your own Bible (for example the NKJV).</p>
+      <div class="vlist">${VERSES.map((v,i)=>`<div class="vitem${i===w?" cur":""}"><div><div class="wk">Week ${i+1}${i===w?" · ⭐ this week":""}${verseEdits[v[0]]?" · ✏️ your wording":""}</div><div class="t">${esc(vText(i))}</div><div class="r">${v[0]}</div></div>
+        <div class="vbtns"><button class="btn small gold" data-p="${i}">🎈 Practise</button><button class="btn small ghost" data-e="${i}">✏️</button></div></div>`).join("")}</div>`;
+    box.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>onPractice(+b.dataset.p));
+    box.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>edit(+b.dataset.e));
+    box.querySelector(".vitem.cur")?.scrollIntoView({block:"center"});
+  };
+  const edit=i=>{
+    box.innerHTML=`<h3 style="margin:0 0 6px">✏️ ${VERSES[i][0]}</h3><p style="margin:0 0 8px;font-weight:800;color:var(--soft)">Type or paste the verse from your Bible. The games and songs will use your wording.</p>
+      <textarea id="vEd">${esc(vText(i))}</textarea>
+      <div class="actions" style="justify-content:space-between"><button class="btn ghost" data-r>↩️ Use original (KJV)</button><span><button class="btn ghost" data-c>Cancel</button> <button class="btn green" data-s>💾 Save</button></span></div>`;
+    box.querySelector("[data-s]").onclick=()=>{const t=box.querySelector("#vEd").value.trim().replace(/\s+/g," ");if(t)verseEdits[VERSES[i][0]]=t;store.set("gwj_verse_edits",verseEdits);fillPanels();draw();toast("Saved ✏️")};
+    box.querySelector("[data-r]").onclick=()=>{delete verseEdits[VERSES[i][0]];store.set("gwj_verse_edits",verseEdits);fillPanels();draw()};
+    box.querySelector("[data-c]").onclick=draw;
+  };
+  draw();
+}
+
+/* ================= hubs (modals) ================= */
+function openHub(title,tabs,start=0){
+  const ov=document.createElement("div");ov.className="overlay";
+  ov.innerHTML=`<div class="sheet"><div class="sheet-head"><h2>${title}</h2><button class="x">✕</button></div><div class="hubtabs"></div><div class="hubbody"></div></div>`;
+  const tb=ov.querySelector(".hubtabs"), body=ov.querySelector(".hubbody");
+  let cleanup=null, token=0;
+  const show=i=>{token++;const my=token;if(cleanup){try{cleanup()}catch(e){}cleanup=null}body.innerHTML="";
+    tb.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===i));
+    Promise.resolve(tabs[i].render(body,show)).then(c=>{if(my!==token){c&&c()}else cleanup=c||null})};
+  tabs.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t.label;b.onclick=()=>show(i);tb.appendChild(b)});
+  const close=()=>{token++;if(cleanup)try{cleanup()}catch(e){};hush();ov.remove()};
+  ov.querySelector(".x").onclick=close; ov.addEventListener("click",e=>{if(e.target===ov)close()});
+  document.body.appendChild(ov); show(start); return {show,close};
+}
+function openVerseHub(vi=weekIndex(),start=0){
+  const tabs=[
+    {label:"🎈 3D Verse Game",render:(b,show)=>balloonGame(b,vi,()=>show(1))},
+    {label:"🎵 Sing-along",render:b=>{const h=document.createElement("div");b.appendChild(h);return singAlong(h,verseSong(vi),vi%TUNES.length,{speak:vText(vi)+". "+vRef(vi),buddy:"🐑"})}},
+    {label:"📚 All 52 verses",render:b=>verseLibrary(b,i=>{hub.close();openVerseHub(i,0)})}];
+  const hub=openHub(`📜 ${vRef(vi)}`,tabs,start);
+}
+$("#verseP").onclick=()=>openVerseHub();
+$("#fruitP").onclick=()=>openHub("🍇 Fruit of the Spirit",[
+  {label:"🧺 3D Fruit Catch",render:b=>fruitGame(b)},
+  {label:"🎵 Fruit Song",render:b=>singAlong(b,textSong(FRUIT_SONG),0,{buddy:"🍇"})}]);
+$("#gardenP").onclick=()=>openHub("🌻 My Faith Garden",[
+  {label:"🌻 3D Garden",render:b=>gardenGame(b)},
+  {label:"⭐ My Stars",render:b=>statsView(b)},
+  {label:"🎵 Garden Song",render:b=>singAlong(b,textSong(GARDEN_SONG),5,{buddy:"🌻"})}]);
+$("#starsBtn").onclick=()=>openHub("⭐ My Stars",[{label:"⭐ Stars",render:b=>statsView(b)}]);
+$("#whoBtn").onclick=()=>openProfiles(false);
+
+/* ================= share & install ================= */
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("#installBtn").classList.remove("hidden")});
+$("#installBtn").onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("#installBtn").classList.add("hidden")};
+$("#shareBtn").onclick=async()=>{
+  const url=location.href.split("#")[0], text="A fun Christian daily timetable for kids – weekly memory verses, 3D games, sing-alongs and star rewards! 🌻";
+  if(location.protocol==="file:"){toast("Put the app online first to get a link to share 🌐");return}
+  try{if(navigator.share){await navigator.share({title:"Growing with Jesus",text,url});return}}catch(e){return}
+  try{await navigator.clipboard.writeText(url);toast("Link copied! Paste it to share 📋")}catch(e){prompt("Copy this link to share:",url)}
+};
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent), standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if(isIOS&&!standalone){$("#installBtn").classList.remove("hidden");$("#installBtn").onclick=()=>toast("On iPhone/iPad: tap Share ⬆️ then “Add to Home Screen” 📲")}
+if("serviceWorker"in navigator&&location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ================= start ================= */
+fillPanels();
+if(me()) applyProfile(); else { render(); openProfiles(true); }
+setInterval(()=>{fillPanels();if(!document.querySelector(".overlay"))render()},5*60*1000);
+</script>
+</body>
+</html>
