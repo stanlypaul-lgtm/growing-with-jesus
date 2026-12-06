@@ -1,4 +1,4 @@
-const CACHE = "gwj-v7";
+const CACHE = "gwj-v8";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./three.module.min.js", "./fb.js",
   "./icon-192.png", "./icon-512.png",
   "./fonts/fredoka-latin-600-normal.woff2", "./fonts/fredoka-latin-700-normal.woff2",
